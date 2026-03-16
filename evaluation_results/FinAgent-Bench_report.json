@@ -1,0 +1,116 @@
+{
+  "benchmark": "FinAgent-Bench",
+  "pass_rate": 0.0,
+  "aggregate_metrics": {
+    "avg_exact_match": 0.0,
+    "avg_f1": 0.06071820832690398,
+    "avg_numerical_accuracy": 0.03333333333333333
+  },
+  "results": [
+    {
+      "question_id": "fin_001",
+      "passed": false,
+      "metrics": {
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "numerical_accuracy": 0.0
+      },
+      "latency": 0.00048279762268066406
+    },
+    {
+      "question_id": "fin_002",
+      "passed": false,
+      "metrics": {
+        "exact_match": 0.0,
+        "f1": 0.11363636363636363,
+        "numerical_accuracy": 0.0
+      },
+      "latency": 0.00023412704467773438
+    },
+    {
+      "question_id": "fin_003",
+      "passed": false,
+      "metrics": {
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "numerical_accuracy": 0.0
+      },
+      "latency": 0.00022411346435546875
+    },
+    {
+      "question_id": "fin_004",
+      "passed": false,
+      "metrics": {
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "numerical_accuracy": 0.0
+      },
+      "latency": 0.00017833709716796875
+    },
+    {
+      "question_id": "fin_005",
+      "passed": false,
+      "metrics": {
+        "exact_match": 0.0,
+        "f1": 0.07407407407407408,
+        "numerical_accuracy": 0.0
+      },
+      "latency": 0.00021386146545410156
+    },
+    {
+      "question_id": "fin_006",
+      "passed": false,
+      "metrics": {
+        "exact_match": 0.0,
+        "f1": 0.1,
+        "numerical_accuracy": 0.0
+      },
+      "latency": 0.000209808349609375
+    },
+    {
+      "question_id": "fin_007",
+      "passed": false,
+      "metrics": {
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "numerical_accuracy": 0.0
+      },
+      "latency": 0.00017905235290527344
+    },
+    {
+      "question_id": "fin_008",
+      "passed": false,
+      "metrics": {
+        "exact_match": 0.0,
+        "f1": 0.06521739130434782,
+        "numerical_accuracy": 0.3333333333333333
+      },
+      "latency": 0.00021195411682128906
+    },
+    {
+      "question_id": "fin_009",
+      "passed": false,
+      "metrics": {
+        "exact_match": 0.0,
+        "f1": 0.18018018018018017,
+        "numerical_accuracy": 0.0
+      },
+      "latency": 0.00021505355834960938
+    },
+    {
+      "question_id": "fin_010",
+      "passed": false,
+      "metrics": {
+        "exact_match": 0.0,
+        "f1": 0.07407407407407408,
+        "numerical_accuracy": 0.0
+      },
+      "latency": 0.00017309188842773438
+    }
+  ],
+  "metadata": {
+    "total_questions": 10,
+    "avg_latency": 0.00023221969604492188,
+    "agent_model": "finagent-mock-v1"
+  }
+}

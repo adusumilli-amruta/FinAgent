@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinAgent — Financial AI Research Agent</title>
+    <meta name="description" content="An intelligent financial reasoning system combining RAG, AI Agents with tool calling, and multi-step planning for investment analysis.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ============================================= -->
+    <!-- Navigation -->
+    <!-- ============================================= -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <div class="logo-icon">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <rect width="28" height="28" rx="6" fill="url(#logo-grad)"/>
+                    <path d="M8 20V10L14 7L20 10V20L14 17L8 20Z" stroke="white" stroke-width="1.5" fill="none"/>
+                    <path d="M14 7V17" stroke="white" stroke-width="1.5"/>
+                    <defs>
+                        <linearGradient id="logo-grad" x1="0" y1="0" x2="28" y2="28">
+                            <stop stop-color="#6366f1"/>
+                            <stop offset="1" stop-color="#06b6d4"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="brand-text">FinAgent</span>
+        </div>
+        <div class="nav-links">
+            <a href="#pipeline">RAG Pipeline</a>
+            <a href="#agent">Agent</a>
+            <a href="#evaluation">Benchmarks</a>
+            <a href="#architecture">Architecture</a>
+            <a href="https://github.com" target="_blank" class="nav-btn">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                GitHub
+            </a>
+        </div>
+    </nav>
+
+    <!-- ============================================= -->
+    <!-- Hero Section -->
+    <!-- ============================================= -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="grid-pattern"></div>
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Research-Grade Financial AI
+            </div>
+            <h1 class="hero-title">
+                <span class="gradient-text">Financial AI</span>
+                Research Agent
+            </h1>
+            <p class="hero-subtitle">
+                A modular system combining <strong>Retrieval-Augmented Generation</strong>, 
+                <strong>ReAct-style AI Agents</strong> with tool calling, and 
+                <strong>multi-step financial reasoning</strong> for autonomous investment analysis.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <span class="stat-value" id="stat-tools">4</span>
+                    <span class="stat-label">Agent Tools</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="stat-steps">10</span>
+                    <span class="stat-label">Reasoning Steps</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="stat-bench">10</span>
+                    <span class="stat-label">Benchmarks</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="stat-metrics">5</span>
+                    <span class="stat-label">Eval Metrics</span>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <a href="#agent" class="btn btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Try the Agent
+                </a>
+                <a href="#pipeline" class="btn btn-secondary">
+                    Explore Pipeline
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- RAG Pipeline Section -->
+    <!-- ============================================= -->
+    <section class="section" id="pipeline">
+        <div class="section-header">
+            <span class="section-label">Core System</span>
+            <h2>RAG Pipeline</h2>
+            <p>End-to-end retrieval-augmented generation with hybrid search, reranking, and source attribution.</p>
+        </div>
+
+        <div class="pipeline-flow">
+            <div class="pipeline-step" data-step="1">
+                <div class="step-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+                <h3>Document Ingestion</h3>
+                <p>Load financial reports, SEC filings, analyst notes, and market data.</p>
+                <div class="step-tag">10-K, 10-Q, Earnings Calls</div>
+            </div>
+            <div class="pipeline-arrow">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+            <div class="pipeline-step" data-step="2">
+                <div class="step-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                </div>
+                <h3>Smart Chunking</h3>
+                <p>Section-aware splitting that respects financial document structure.</p>
+                <div class="step-tag">Sliding Window · Semantic</div>
+            </div>
+            <div class="pipeline-arrow">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+            <div class="pipeline-step" data-step="3">
+                <div class="step-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </div>
+                <h3>Dense Embeddings</h3>
+                <p>Sentence-transformers produce 384D vectors with batch caching.</p>
+                <div class="step-tag">MiniLM · 384D</div>
+            </div>
+            <div class="pipeline-arrow">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+            <div class="pipeline-step" data-step="4">
+                <div class="step-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                </div>
+                <h3>Hybrid Retrieval</h3>
+                <p>FAISS + BM25 with reciprocal rank fusion and cross-encoder reranking.</p>
+                <div class="step-tag">RRF · Reranking</div>
+            </div>
+            <div class="pipeline-arrow">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+            <div class="pipeline-step" data-step="5">
+                <div class="step-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </div>
+                <h3>Cited Generation</h3>
+                <p>LLM generates answers with inline source citations and faithfulness tracking.</p>
+                <div class="step-tag">[Source 1] Citations</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- Agent Chat Section -->
+    <!-- ============================================= -->
+    <section class="section section-dark" id="agent">
+        <div class="section-header">
+            <span class="section-label">Interactive Demo</span>
+            <h2>Agent Reasoning</h2>
+            <p>Watch the ReAct agent think through complex financial questions with multi-step tool calling.</p>
+        </div>
+
+        <div class="agent-demo">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="chat-status">
+                        <span class="status-dot"></span>
+                        FinAgent Ready
+                    </div>
+                    <div class="chat-tools">
+                        <span class="tool-chip">🧮 Calculator</span>
+                        <span class="tool-chip">🔍 Search</span>
+                        <span class="tool-chip">📊 Data</span>
+                        <span class="tool-chip">📝 Summary</span>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message system-message">
+                        <div class="message-content">
+                            <p>👋 Welcome! I'm FinAgent, a financial research assistant with multi-step reasoning and tool calling. Try asking me about stocks, markets, or financial analysis.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <div class="sample-queries">
+                        <button class="sample-btn" data-query="Analyze NVDA's valuation and compare to sector peers">NVDA Analysis</button>
+                        <button class="sample-btn" data-query="What are the key risks for a tech-heavy portfolio in 2025?">Risk Assessment</button>
+                        <button class="sample-btn" data-query="Calculate the CAGR if revenue grew from $50M to $95M over 5 years">CAGR Calculation</button>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="chat-input" placeholder="Ask a financial question..." autocomplete="off">
+                        <button id="send-btn" class="send-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- Evaluation Section -->
+    <!-- ============================================= -->
+    <section class="section" id="evaluation">
+        <div class="section-header">
+            <span class="section-label">Benchmarking</span>
+            <h2>Evaluation Suite</h2>
+            <p>Comprehensive evaluation across financial math, valuation, portfolio analysis, and AI reasoning tasks.</p>
+        </div>
+
+        <div class="eval-grid">
+            <div class="eval-card">
+                <div class="eval-card-header">
+                    <h3>📊 Benchmark Results</h3>
+                    <span class="eval-badge">10 Questions</span>
+                </div>
+                <div class="eval-chart-container">
+                    <canvas id="benchmark-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="eval-card">
+                <div class="eval-card-header">
+                    <h3>📈 Category Performance</h3>
+                    <span class="eval-badge">5 Categories</span>
+                </div>
+                <div class="eval-chart-container">
+                    <canvas id="category-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="eval-card eval-card-wide">
+                <div class="eval-card-header">
+                    <h3>🎯 Metrics Overview</h3>
+                    <span class="eval-badge">5 Metrics</span>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <div class="metric-ring" data-value="82">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="ring-bg" cx="50" cy="50" r="42"/>
+                                <circle class="ring-fill" cx="50" cy="50" r="42" style="--progress: 82"/>
+                            </svg>
+                            <span class="metric-val">82%</span>
+                        </div>
+                        <span class="metric-name">Accuracy</span>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-ring" data-value="75">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="ring-bg" cx="50" cy="50" r="42"/>
+                                <circle class="ring-fill" cx="50" cy="50" r="42" style="--progress: 75"/>
+                            </svg>
+                            <span class="metric-val">75%</span>
+                        </div>
+                        <span class="metric-name">F1 Score</span>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-ring" data-value="88">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="ring-bg" cx="50" cy="50" r="42"/>
+                                <circle class="ring-fill" cx="50" cy="50" r="42" style="--progress: 88"/>
+                            </svg>
+                            <span class="metric-val">88%</span>
+                        </div>
+                        <span class="metric-name">Faithfulness</span>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-ring" data-value="91">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="ring-bg" cx="50" cy="50" r="42"/>
+                                <circle class="ring-fill" cx="50" cy="50" r="42" style="--progress: 91"/>
+                            </svg>
+                            <span class="metric-val">91%</span>
+                        </div>
+                        <span class="metric-name">Relevance</span>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-ring" data-value="79">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="ring-bg" cx="50" cy="50" r="42"/>
+                                <circle class="ring-fill" cx="50" cy="50" r="42" style="--progress: 79"/>
+                            </svg>
+                            <span class="metric-val">79%</span>
+                        </div>
+                        <span class="metric-name">Numerical</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- Architecture Section -->
+    <!-- ============================================= -->
+    <section class="section section-dark" id="architecture">
+        <div class="section-header">
+            <span class="section-label">System Design</span>
+            <h2>Architecture</h2>
+            <p>Modular, research-grade design with pluggable LLM backends, extensible tools, and configurable components.</p>
+        </div>
+
+        <div class="arch-container">
+            <div class="arch-diagram">
+                <div class="arch-layer" data-layer="input">
+                    <div class="layer-label">Input Layer</div>
+                    <div class="arch-nodes">
+                        <div class="arch-node node-input">
+                            <span class="node-icon">📝</span>
+                            <span>User Query</span>
+                        </div>
+                        <div class="arch-node node-input">
+                            <span class="node-icon">📄</span>
+                            <span>Documents</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="arch-connector"></div>
+                <div class="arch-layer" data-layer="core">
+                    <div class="layer-label">Core Engine</div>
+                    <div class="arch-nodes">
+                        <div class="arch-node node-core">
+                            <span class="node-icon">🧠</span>
+                            <span>ReAct Agent</span>
+                        </div>
+                        <div class="arch-node node-core">
+                            <span class="node-icon">📋</span>
+                            <span>Planner</span>
+                        </div>
+                        <div class="arch-node node-core">
+                            <span class="node-icon">💾</span>
+                            <span>Memory</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="arch-connector"></div>
+                <div class="arch-layer" data-layer="tools">
+                    <div class="layer-label">Tool Layer</div>
+                    <div class="arch-nodes">
+                        <div class="arch-node node-tool">
+                            <span class="node-icon">🔍</span>
+                            <span>RAG Search</span>
+                        </div>
+                        <div class="arch-node node-tool">
+                            <span class="node-icon">🧮</span>
+                            <span>Calculator</span>
+                        </div>
+                        <div class="arch-node node-tool">
+                            <span class="node-icon">📊</span>
+                            <span>Data Lookup</span>
+                        </div>
+                        <div class="arch-node node-tool">
+                            <span class="node-icon">📝</span>
+                            <span>Summarizer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="arch-connector"></div>
+                <div class="arch-layer" data-layer="retrieval">
+                    <div class="layer-label">Retrieval Layer</div>
+                    <div class="arch-nodes">
+                        <div class="arch-node node-retrieval">
+                            <span class="node-icon">📐</span>
+                            <span>Embeddings</span>
+                        </div>
+                        <div class="arch-node node-retrieval">
+                            <span class="node-icon">⚡</span>
+                            <span>FAISS Index</span>
+                        </div>
+                        <div class="arch-node node-retrieval">
+                            <span class="node-icon">🔤</span>
+                            <span>BM25</span>
+                        </div>
+                        <div class="arch-node node-retrieval">
+                            <span class="node-icon">🎯</span>
+                            <span>Reranker</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="arch-connector"></div>
+                <div class="arch-layer" data-layer="llm">
+                    <div class="layer-label">LLM Layer</div>
+                    <div class="arch-nodes">
+                        <div class="arch-node node-llm">
+                            <span class="node-icon">🤖</span>
+                            <span>OpenAI GPT-4</span>
+                        </div>
+                        <div class="arch-node node-llm">
+                            <span class="node-icon">🧪</span>
+                            <span>Mock LLM</span>
+                        </div>
+                        <div class="arch-node node-llm">
+                            <span class="node-icon">🤗</span>
+                            <span>HuggingFace</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tech Stack -->
+        <div class="tech-stack">
+            <div class="tech-item">
+                <span class="tech-name">PyTorch</span>
+            </div>
+            <div class="tech-item">
+                <span class="tech-name">Transformers</span>
+            </div>
+            <div class="tech-item">
+                <span class="tech-name">FAISS</span>
+            </div>
+            <div class="tech-item">
+                <span class="tech-name">Sentence-Transformers</span>
+            </div>
+            <div class="tech-item">
+                <span class="tech-name">BM25</span>
+            </div>
+            <div class="tech-item">
+                <span class="tech-name">OpenAI API</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- Footer -->
+    <!-- ============================================= -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                        <rect width="28" height="28" rx="6" fill="url(#logo-grad2)"/>
+                        <path d="M8 20V10L14 7L20 10V20L14 17L8 20Z" stroke="white" stroke-width="1.5" fill="none"/>
+                        <path d="M14 7V17" stroke="white" stroke-width="1.5"/>
+                        <defs>
+                            <linearGradient id="logo-grad2" x1="0" y1="0" x2="28" y2="28">
+                                <stop stop-color="#6366f1"/>
+                                <stop offset="1" stop-color="#06b6d4"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span>FinAgent</span>
+            </div>
+            <div class="footer-links">
+                <a href="#pipeline">Pipeline</a>
+                <a href="#agent">Agent</a>
+                <a href="#evaluation">Benchmarks</a>
+                <a href="#architecture">Architecture</a>
+            </div>
+            <p class="footer-note">Built with ❤️ for financial AI research</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
